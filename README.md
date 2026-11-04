@@ -28,7 +28,7 @@
 | 모듈 타입 | Runtime |
 | LoadingPhase | Default |
 | Content 포함 | 없음 (`CanContainContent: false`) |
-| Engine version | 5.7 |
+| Engine version | 5.8 |
 
 ---
 
