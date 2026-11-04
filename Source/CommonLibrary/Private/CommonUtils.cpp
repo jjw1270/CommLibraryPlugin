@@ -14,10 +14,25 @@
 
 DEFINE_LOG_CATEGORY(MyLog)
 
+#if WITH_EDITOR
+namespace
+{
+	// Info messages are only recorded; the Message Log window opens for warnings and errors.
+	// Opening it for every info message popped a new window up (and took keyboard focus) on each routine log.
+	void OpenMessageLogIfNeeded(EditorLog::EEditorLogVerbosity _verbosity, const FName& _log_name)
+	{
+		if (_verbosity == EditorLog::EEditorLogVerbosity::Warning || _verbosity == EditorLog::EEditorLogVerbosity::Error)
+		{
+			FMessageLog(_log_name).Open();
+		}
+	}
+}
+#endif
+
 void EditorLog::EditorMessage(EEditorLogVerbosity _verbosity, const FName& _log_name, const FString& _message)
 {
 #if WITH_EDITOR
-	FMessageLog(_log_name).Open();
+	OpenMessageLogIfNeeded(_verbosity, _log_name);
 
 	switch (_verbosity)
 	{
@@ -45,7 +60,7 @@ void EditorLog::EditorMessage(EEditorLogVerbosity _verbosity, const FName& _log_
 		return;
 	}
 
-	FMessageLog(_log_name).Open();
+	OpenMessageLogIfNeeded(_verbosity, _log_name);
 
 	EMessageSeverity::Type severity = EMessageSeverity::Info;
 	switch (_verbosity)

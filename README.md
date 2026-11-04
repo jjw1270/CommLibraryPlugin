@@ -124,7 +124,7 @@ namespace EditorLog
 
 | 함수 | 의미 |
 | --- | --- |
-| `EditorMessage(EEditorLogVerbosity, LogName, Message)` | 에디터 Message Log에 메시지 출력 후 Log 창 열기 |
+| `EditorMessage(EEditorLogVerbosity, LogName, Message)` | 에디터 Message Log에 메시지 출력. Warning/Error일 때만 Log 창을 연다 (Display는 기록만) |
 | `EditorMessage(EEditorLogVerbosity, LogName, Message, TargetObject)` | UObject 토큰이 포함된 Message Log 출력 |
 | `EditorClearMessage(LogName)` | 지정 Message Log 목록 비우기 |
 | `EditorPopup(Message)` | OK 버튼만 있는 Message Dialog 표시 |
